@@ -1,0 +1,19 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Fitness.ViewModels.ProductViewModels
+{
+    public class ProductCreateVM
+    {
+        public int Id;
+
+        [Required, MaxLength(256), MinLength(3)]
+        public string Title { get; set; } = string.Empty;
+        [Required, MaxLength(1024), MinLength(3)]
+        public string Description { get; set; } = string.Empty;
+        [Required, Range(0, 5)]
+        
+        public int CategoryId { get; set; }
+        [Required]
+        public IFormFile Image { get; set; } = null!;
+    }
+}
